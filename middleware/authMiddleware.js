@@ -25,9 +25,6 @@ const protect = async (req, res, next) => {
   }
 };
 
-// Same idea as `protect`, but never blocks the request.
-// If a valid token is present, req.user is set; otherwise req.user stays undefined
-// and the request continues (used for guest-friendly routes like placing an order).
 const attachUserIfPresent = async (req, res, next) => {
   const authHeader = req.headers.authorization;
 
